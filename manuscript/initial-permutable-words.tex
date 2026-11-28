@@ -1,0 +1,155 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=0.84in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Parity and successive ratios of initial-permutable binary words},pdfauthor={Sarvesh Kapre},pdfkeywords={binary words, OEIS A297789, enumerative combinatorics, Lean}}
+\newtheorem{theorem}{Theorem}
+\title{\vspace{-2em}Parity and successive ratios of initial-permutable binary words}
+\author{Sarvesh Kapre\\{\small Independent Researcher}\\{\small \href{https://sarveshkapre.com}{sarveshkapre.com}\quad \href{https://orcid.org/0009-0002-9326-9895}{ORCID 0009-0002-9326-9895}}}
+\date{\small Preprint, 28 November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(a(n)\) count binary words of length \(2n-1\), up to complement,
+for which the two halves of each odd prefix have the same number of ones.
+We prove that \(a(n)\) is odd for \(n>4\) and that \(a(n+1)/a(n)\) does
+not converge. A suffix involution proves the parity claim. For the ratios,
+the dyadic subsequence tends to \(2\), whereas a bound on disjoint triples
+of branching choices gives \(a(8t+1)\le 192^t\).
+\end{abstract}
+
+\section{The branching rule}
+Kagey recorded the two conjectures in OEIS A297789 \cite{kagey}. He also
+observed a doubling identity at powers of two, for which Xia gave a
+proof \cite{xia}. Sloane noted that the identity suggests failure of convergence.
+It singles out the only possible limit. To rule out that limit we
+bound the number of choices at disjoint triples of stages. Kagey's
+broader growth question (Problem~50 in \cite{collection}) also asks
+about the size of the counts themselves.
+
+Label the bits \(x_0,\ldots,x_{2n-2}\). Choose \(x_0=1\) to fix the
+representative modulo complement. Write \(S(k)=\sum_{i<k}x_i\).
+The prefix of length \(2k+1\) is balanced exactly when
+\(S(k+1)+S(k)=S(2k+1)\). Subtract consecutive equalities to obtain
+\begin{equation}
+x_{2k-1}+x_{2k}=x_{k-1}+x_k \qquad (1\le k<n).
+\label{eq:pair}
+\end{equation}
+Conversely, these equalities telescope back to the balanced-prefix
+conditions, since the condition at \(k=0\) is automatic. At stage \(k=1\),
+\(x_1\) is free and \(x_2=x_0\). At each stage \(k\ge2\) the bits on
+the right of \eqref{eq:pair} are already assigned. Equal parents
+force both new bits. Unequal parents permit the two orders of \(0,1\).
+
+At the positions \(2^j-1,2^j\) within the word, the bits agree if and
+only if \(x_0=x_1\). Indeed, equality of the two child bits in
+\eqref{eq:pair} is equivalent to equality of the two parents, so
+the equivalence follows by iterating at dyadic stages.
+If \(x_0=x_1\), stage induction forces every bit to be \(1\).
+
+\section{A suffix involution}
+\begin{theorem}
+For every \(n>4\), \(a(n)\) is odd.
+\end{theorem}
+
+\begin{proof}
+For a nonconstant word we first find a stage \(k\) with
+\(n/2<k<n\) and unequal parents. Let \(m\) be the largest power of
+two less than \(n\). If \(n<2m\), take \(k=m\) by the dyadic
+equivalence. In the remaining case \(n=2m\) and \(m\ge4\).
+If every stage \(k\) with \(m<k<n\) has equal parents, then
+\(x_m,\ldots,x_{n-1}\) are constant. The child indices \(2m-3,2m-2\)
+of stage \(m-1\) both belong to this interval. By \eqref{eq:pair},
+the parents \(x_{m-2},x_{m-1}\) both have the common tail value.
+In particular \(x_{m-1}=x_m\), contradicting the dyadic equivalence
+for a nonconstant word.
+
+Take the least such \(k\) and interchange \(x_{2k-1}\) and \(x_{2k}\).
+They differ because their sum is \(1\). The interchange preserves
+\eqref{eq:pair} at \(k\) and affects no other child pair. Both
+interchanged indices are greater than \(n-1\), so all parents,
+including the ones used to choose \(k\), are unchanged. The map
+therefore preserves validity and is a fixed-point-free involution on
+the nonconstant words. The all-ones word contributes the remaining
+one to the count.
+\end{proof}
+
+For example, at \(n=5\) the involution interchanges
+\(101101101\) and \(101101110\) at stage \(4\). There are three pairs
+and the constant word, giving \(a(5)=7\). The threshold is sharp,
+since \(a(4)=4\).
+
+\section{Successive ratios}
+\begin{theorem}
+The ratio \(a(n+1)/a(n)\) has no real limit.
+\end{theorem}
+
+\begin{proof}
+At stage \(n=2^j\), for \(j\ge1\), the dyadic equivalence implies
+that only the all-ones word of length \(2n-1\) has a single extension.
+Every other word has two, giving \(a(2^j+1)=2a(2^j)-1\). Each stage
+has at least one extension, so \(a\) is nondecreasing. Since \(a(2)=2\),
+we have \(a(2^{j+1})-1\ge 2(a(2^j)-1)\). Thus
+\(a(2^j+1)/a(2^j)=2-1/a(2^j)\to 2\).
+
+For \(t\ge1\), consider words counted by \(a(8t+1)\), with stages
+\(1,\ldots,8t\). Fix the choices at stages \(1,\ldots,2t\), and hence
+all bits through position \(4t\). For each odd \(k\) with
+\(2t+1\le k\le4t-1\), group the three stages \(k,k+1,2k+1\).
+These \(t\) triples are pairwise disjoint. The parents at stages \(k\)
+and \(k+1\) are fixed, and the two parents at stage \(2k+1\) are
+the second child of stage \(k\) and the first child of stage \(k+1\).
+If either of the first two pairs is forced, the triple has at most
+four possibilities. If both are free, there are four orders for the
+first two pairs, of which two make the parent bits at stage \(2k+1\)
+equal. The triple then has \(2\cdot1+2\cdot2=6\) possibilities.
+
+For the count, record \(x_1\) at stage one and the first child bit
+at each later stage. These data determine the word by \eqref{eq:pair}.
+Once the first \(2t\) choices are fixed, each group's feasible records
+are determined by the recorded choices in that group and the fixed
+bits. The remaining \(3t\) stages each contribute at most two
+choices. Hence
+\[
+a(8t+1)\le 2^{2t}\,6^t\,2^{3t}=192^t .
+\]
+If the ratios converged, the dyadic subsequence would force their
+limit to be \(2\). They would eventually exceed \(199/100\),
+which gives \(a(n)\ge c(199/100)^n\) for a fixed \(c>0\) and all
+sufficiently large \(n\). At \(n=8t+1\) this contradicts the bound
+because \((199/100)^8>192\).
+\end{proof}
+
+Every word has at most two continuations, so the dyadic identity also
+gives \(\limsup_{n\to\infty}a(n+1)/a(n)=2\). The proof does not
+determine the precise asymptotic growth of \(a(n)\) or decide
+whether \(a(n)^{1/n}\) converges.
+
+\paragraph{Formal verification.}
+Lean~4.33.1 checks both theorems starting from the prefix-sum definition.
+The formal count at index \(j\) is the published count \(a(j+1)\).
+The final statements use only propositional extensionality, classical
+choice and quotient soundness.
+
+\paragraph{Research disclosure.}
+The author directed the investigation and its verification. OpenAI Codex
+using GPT-6.2 Sol developed the counting and involution arguments,
+formalized them in Lean, and assisted with writing and auditing.
+The author is employed by OpenAI and undertook the research in a personal
+capacity. General product access provided complimentary Codex credits.
+There was no project-specific grant.
+
+\begin{thebibliography}{9}
+\bibitem{kagey}
+P.~Kagey, \href{https://oeis.org/A297789}{OEIS A297789}, 2018.
+Includes the comment of N.~J.~A.~Sloane on the proposed ratio limit.
+\bibitem{xia}
+L.-y.~Xia, \href{https://math.stackexchange.com/a/2624346}{Answer
+to P.~Kagey's \emph{Counting particular odd-length strings over a two
+letter alphabet}}, Mathematics Stack Exchange, 2018.
+\bibitem{collection}
+P.~Kagey, \href{https://www.gathering4gardner.org/g4g14gift/G4G14-PeterKagey-OpenishProblems.pdf}{\emph{Open problem collection}},
+Gathering 4 Gardner, Problem~50.
+\end{thebibliography}
+\end{document}

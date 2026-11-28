@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript when using the results or formal proofs."
+title: "Parity and successive ratios of initial-permutable binary words"
+type: software
+version: 1.0.0
+authors:
+  - family-names: Kapre
+    given-names: Sarvesh
+    affiliation: Independent Researcher
+    orcid: "https://orcid.org/0009-0002-9326-9895"
+license:
+  - MIT
+  - CC-BY-4.0
+preferred-citation:
+  type: manuscript
+  title: "Parity and successive ratios of initial-permutable binary words"
+  authors:
+    - family-names: Kapre
+      given-names: Sarvesh
+      orcid: "https://orcid.org/0009-0002-9326-9895"
+  year: 2026
