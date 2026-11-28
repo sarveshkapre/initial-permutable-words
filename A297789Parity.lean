@@ -1,4 +1,8 @@
-import A297789Counting
+module
+
+public import A297789Counting
+
+@[expose] public section
 
 namespace InitialPermutable
 

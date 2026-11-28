@@ -1,5 +1,9 @@
-import A297789Upper
-import A297789Dyadic
+module
+
+public import A297789Upper
+public import A297789Dyadic
+
+@[expose] public section
 
 namespace InitialPermutable
 

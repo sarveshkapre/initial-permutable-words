@@ -1,5 +1,9 @@
-import A297789Extension
-import A297789Growth
+module
+
+public import A297789Extension
+public import A297789Growth
+
+@[expose] public section
 
 namespace InitialPermutable
 

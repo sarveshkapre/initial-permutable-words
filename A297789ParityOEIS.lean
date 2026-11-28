@@ -1,5 +1,9 @@
-import A297789
-import A297789Parity
+module
+
+public import A297789
+public import A297789Parity
+
+@[expose] public section
 
 namespace InitialPermutable
 

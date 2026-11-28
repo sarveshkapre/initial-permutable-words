@@ -25,4 +25,8 @@ These conclusions decide the two OEIS conjectures. The precise exponential growt
 | Nonexistence of a real ratio limit | [`InitialPermutable.conjecture_false`](A297789.lean) |
 | Oddness at the literal one-based OEIS index $n>4$ | [`InitialPermutable.oeis_parity`](A297789ParityOEIS.lean) |
 
-The formal index for `originalCount j` is $n=j+1$. The repo builds independently of any problem catalogue. [Verification record](verification/REPORT.md) · [Research and AI contributions](RESEARCH_PROCESS.md) · [Licenses](LICENSE.md)
+The formal index for `originalCount j` is $n=j+1$. The repo builds independently of any problem catalogue. [Verification record](verification/REPORT.md) · [Research and AI contributions](RESEARCH_PROCESS.md) · [Licenses](LICENSING.md)
+
+## Palomar verification branch
+
+This edition ports the proofs from tag v1.0.0 to Lean 4.36.0. Challenge.lean states the counting definition, nonconvergence, parity and the eight-stage upper bound using only Mathlib. Solution.lean gives the proof for each statement. The manuscript is the original released PDF.

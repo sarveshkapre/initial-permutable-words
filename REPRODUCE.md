@@ -1,6 +1,6 @@
 # Reproduce the results
 
-Use Python 3, Git and a Lean installation managed by elan. Work in the repository root. The toolchain file selects Lean 4.33.1. The Lake manifest fixes Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474` and pins its dependencies.
+Use Python 3, Git and a Lean installation managed by elan. Work in the repository root. The toolchain file selects Lean 4.36.0. The Lake manifest fixes Mathlib at `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` and pins its dependencies.
 
 ```sh
 lake exe cache get

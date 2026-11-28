@@ -1,4 +1,8 @@
-import A297789Words
+module
+
+public import A297789Words
+
+@[expose] public section
 
 namespace InitialPermutable
 

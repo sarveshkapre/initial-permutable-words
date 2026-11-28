@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WordResults.nonconvergence",
+    "WordResults.parity",
+    "WordResults.upperBound"
+  ],
+  "definition_names": [
+    "WordResults.count"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

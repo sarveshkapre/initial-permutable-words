@@ -1,0 +1,50 @@
+version: v0.4
+project:
+  name: Parity and successive ratios of initial-permutable binary words
+  description: For OEIS A297789 the ratios of successive terms have no real limit, every term beyond the fourth is odd, and the term at index 8t+1 is at most 192 to the power t.
+  authors: [Sarvesh Kapre]
+  responsible_maintainers: [Sarvesh Kapre]
+  license: MIT
+sources:
+  - title: Parity and successive ratios of initial-permutable binary words
+    id: https://sarveshkapre.com/papers/initial-permutable-words/
+    authors: [Sarvesh Kapre]
+    type: preprint
+    location: Nonconvergence, parity and the eight-stage counting bound
+    relationship: formalizes
+  - title: OEIS A297789
+    id: https://oeis.org/A297789
+    authors: [Peter Kagey]
+    relationship: background
+    type: sequence entry
+  - title: Answer to Initial-permutable binary words
+    id: https://math.stackexchange.com/a/2624346
+    authors: [Li-yao Xia]
+    location: Dyadic identity for the binary count
+    relationship: background
+    type: mathematical answer
+classification:
+  arxiv: [math.CO]
+  msc2020: [68R15, 05A15]
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: [GPT-6.2 Sol]
+      tool_setup: Lean, Lake and finite Python enumeration.
+      prompting_notes: The author set the search criteria, selected the paper and requested the literature and verification audit.
+  notes: Codex developed the central arguments, implemented the formalization and assisted with drafting. Project-specific compute and cost were not itemized.
+status:
+  scope: Three theorem statements and their counting definition. The limsup deduction is in the manuscript.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - {declaration: WordResults.nonconvergence, file: Solution.lean, sorry_count: 0}
+    - {declaration: WordResults.parity, file: Solution.lean, sorry_count: 0}
+    - {declaration: WordResults.upperBound, file: Solution.lean, sorry_count: 0}
+fidelity:
+  divergences: The formal count at n is the OEIS term at n+1. Its first bit is fixed at one to quotient by complement.
+review:
+  status: agent-reviewed
+  notes: AI-assisted statement audit and Lean kernel replay for the original release. Historical priority has not been established.
