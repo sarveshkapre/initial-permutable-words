@@ -2,7 +2,7 @@
 
 For Peter Kagey’s [OEIS A297789](https://oeis.org/A297789), the consecutive ratios have no real limit, and every term after the fourth is odd. Both statements have Lean proofs from the defining word count.
 
-[Preprint PDF](manuscript/initial-permutable-words.pdf) · [LaTeX source](manuscript/initial-permutable-words.tex) · [Reproduce the proofs](REPRODUCE.md) · [BibTeX](CITATION.bib)
+[Preprint PDF](manuscript/initial-permutable-words.pdf) · [LaTeX source](manuscript/initial-permutable-words.tex) · [Reproduce the proofs](REPRODUCE.md) · [Palomar proof record](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000003&version=1) · [BibTeX](CITATION.bib)
 
 ## Which words are counted?
 
