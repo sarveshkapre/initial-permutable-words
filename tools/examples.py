@@ -39,6 +39,8 @@ def rows():
                     other = partner(word, n)
                     assert other != word and other in words and partner(other, n) == word
             assert len(words) % 2 == 1
+        if n >= 4 and n & (n - 1) == 0:
+            assert 2 * counts[n] == 3 * counts[n - 1] - 1
         if n >= 3 and ((n - 1) & (n - 2)) == 0:
             assert len(words) == 2 * counts[n - 1] - 1
         if (n - 1) % 8 == 0:

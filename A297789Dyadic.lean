@@ -43,7 +43,7 @@ theorem extension_count {n : ℕ} (hn : 1 ≤ n) :
     Fintype.card_sigma]
   exact sum_congr rfl fun w _ => admissible_card (parents w (n+1))
 
-private theorem count_mono_from_one {n m : ℕ} (hn : 1 ≤ n) (hm : n ≤ m) :
+theorem count_mono_from_one {n m : ℕ} (hn : 1 ≤ n) (hm : n ≤ m) :
     count n ≤ count m := by
   induction m, hm using Nat.le_induction with
   | base => exact le_rfl
@@ -54,7 +54,7 @@ private theorem count_mono_from_one {n m : ℕ} (hn : 1 ≤ n) (hm : n ≤ m) :
     rw [extension_count (hn.trans hm), ← hs]
     exact Finset.sum_le_sum fun w _ => by split <;> decide
 
-private theorem constant_characterization {n : ℕ} (hn : 1 ≤ n) (w : Valid n) :
+theorem constant_characterization {n : ℕ} (hn : 1 ≤ n) (w : Valid n) :
     bit w.val 0 = bit w.val 1 ↔ w = constantWord n := by
   constructor
   · intro he
@@ -102,7 +102,7 @@ theorem dyadic_double (j : ℕ) :
     _ = ∑ _w : Valid n, 2 := sum_congr rfl fun w _ => h w
     _ = _ := by simp [sum_const, mul_comm]
 
-private theorem dyadic_count_unbounded (j : ℕ) : j+2 ≤ count (2^(j+1)-1) := by
+theorem dyadic_count_unbounded (j : ℕ) : j+2 ≤ count (2^(j+1)-1) := by
   induction j with
   | zero => exact count_one_lower
   | succ j ih =>
