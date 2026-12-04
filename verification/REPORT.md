@@ -2,13 +2,19 @@
 
 **28 November 2026.** The audit used an isolated copy of nine project modules with Lean 4.33.1 and Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474`. No previously compiled project objects were used for the rebuild. Pinned dependency objects were reused. A separate Lake project built all nine source files through its default target. The bundled `leanchecker` replayed the declarations of each of the nine modules against its imports. This checker uses Lean's kernel. The audit did not run a separately implemented proof assistant.
 
+**3 December 2026 revision.** The default Lake build compiled the ten project modules in a clean checkout using the same pinned Lean and Mathlib revisions and existing pinned dependency objects. The release verification script replayed the ten modules and printed the axiom sets below.
+
 | Declaration | Meaning at the one-based OEIS index | Axioms reported |
 |---|---|---|
 | `InitialPermutable.upper_bound` | $a(8t+1)\le192^t$ | propext, Classical.choice, Quot.sound |
 | `InitialPermutable.conjecture_false` | No real limit of $a(n+1)/a(n)$ | propext, Classical.choice, Quot.sound |
 | `InitialPermutable.oeis_parity` | $a(n)$ odd for every $n>4$ | propext, Classical.choice, Quot.sound |
+| `InitialPermutable.dyadic_predecessor` | $2a(m)+1=3a(m-1)$ at powers of two $m\ge4$ | propext, Classical.choice, Quot.sound |
+| `InitialPermutable.dyadic_ratio_limits` | Ratios entering and leaving $m$ tend to $3/2$ and $2$ | propext, Classical.choice, Quot.sound |
+| `InitialPermutable.no_ratio_limit_by_dyadic_steps` | Direct nonconvergence from those two limits | propext, Classical.choice, Quot.sound |
+| `InitialPermutable.ratio_limsup` | Upper limit of all successive ratios is $2$ | propext, Classical.choice, Quot.sound |
 
-No project axiom or proof placeholder occurs in these nine sources. The manuscript also observes that the elementary two-extension bound and dyadic subsequence imply limsup two. This deduction and the sharpness example are explained in the text; they do not have separately named Lean theorems in this release.
+The successor identity is due to Xia following Kagey’s observation. The predecessor proof exchanges the two children at stage $m/2$ while they are still unused as parents. The new ratio proof uses both identities and the unbounded dyadic denominators.
 
 ## Checks on the proof
 
